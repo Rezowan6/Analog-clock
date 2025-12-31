@@ -1,0 +1,224 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body{
+    background: #081b29;
+}
+
+.mainContain{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden;
+}
+.wrapper{
+    position: relative;
+    width: 500px;
+    height: 500px;
+    /* background-color: seagreen; */
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+#DeleteBtn,
+#addBtn{
+    padding: 12px 28px;
+    border-radius: 8px;
+    margin: 1rem;
+    border: none;
+    outline: none;
+    background: linear-gradient(135deg, #6a11cb, #0ef);
+    color: white;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all .3s ease;
+    box-shadow: 0 8px 18px rgba(0,0,0,0.2);
+}
+#DeleteBtn:hover,
+#addBtn:hover{
+    transform: scale(1.07) translateY(-2px);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.3);
+    background: linear-gradient(135deg, #0ef, #6a11cb);
+}
+
+.multipleColor{
+    animation: colorful 30s linear infinite;
+}
+
+@keyframes colorful{
+    100%{
+        filter: hue-rotate(360deg);
+    }
+}
+
+.bar_seconds,
+.number_hours{
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+}
+.bar_seconds span{
+    position: absolute;
+    /* 360deg / 60 = 6deg */
+    transform: rotate(calc(var(--index)*6deg));
+    inset: -18px;
+    text-align: center;
+}
+
+.bar_seconds span p{
+    display: inline-block;
+    width: 2px;
+    height: 12px;
+    background-color: #0ef;
+    border-radius: 2px;
+    box-shadow: 0 0 10px #0ef;
+}
+
+/* 5n = every multiple of 5 */
+.bar_seconds span:nth-child(5n) p{
+    width: 6px;
+    height: 18px;
+    transform: translateY(1px);
+}
+.number_hours span{
+    position: absolute;
+    /* 360deg / 12 = 30deg */
+    transform: rotate(calc(var(--index) * 30deg));
+    inset: 6px;
+    text-align: center;
+}
+.number_hours span p{
+    font-size: 52px;
+    color: #0ef;
+    text-shadow: 0 0 10px #0ef;
+    transform: rotate(calc(var(--index) * -30deg));
+}
+
+.hands_box{
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.hands_box .hand{
+    position: absolute;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+}
+.hands_box .hand i{
+    display: inline-block;
+    transform-origin: bottom;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #0ef;
+}
+.hands_box .hours{
+    width: 320px;
+    height: 320px;
+}
+.hands_box .hours i{
+    width: 8px;
+    /* half of parent */
+    height: 160px;
+    background-color: #0ef;
+}
+.hands_box .minutes{
+    width: 450px;
+    height: 450px;
+}
+
+/* center dot bottom */
+.hands_box .minutes::before{
+    content: "";
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 25px;
+    height: 25px;
+    background-color: #0ef;
+    border-radius: 50%;
+    box-shadow: 0 0 5px #0ef;
+}
+
+.hands_box .minutes i{
+    width: 6px;
+    /* half of parent */
+    height: 225px;
+    background-color: #0ef;
+}
+.hands_box .seconds{
+    width: 480px;
+    height: 480px;
+}
+/* center dot top */
+.hands_box .seconds::before{
+    content: "";
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 20px;
+    height: 20px;
+    background-color: #fff;
+    border-radius: 50%;
+    box-shadow: 0 0 2px rgba(0, 0, 0, .5);
+}
+
+.hands_box .seconds i{
+    width: 4px;
+    /* half of parent */
+    height: calc(240px + 70px);
+    background-color: white;
+    box-shadow: none;
+}
+
+/* ===== Mobile responsive adjustments ===== */
+@media screen and (max-width:600px) {
+    .wrapper{
+        width: 90vw;
+        height: 90vw;
+        margin: 0.5rem 0;
+    }
+    .number_hours span p{
+        font-size: 6vw;
+    }
+    .bar_seconds span p{
+        width: 0.6vw;
+        height: 4vw;
+    }
+    .hands_box .seconds{
+    height: 400px;
+}
+    .hands_box .minutes{
+    height: 390px;
+}
+    .hands_box .hours{
+    height: 340px;
+}
+    .bar_seconds span:nth-child(5n) p{
+        width: 1vw;
+        height: 5vw;
+    }
+    .hands_box .hours i{
+        width: 1vw;
+        height: 50%;
+    }
+    .hands_box .minutes i{
+        width: 0.8vw;
+        height: 50%;
+    }
+    .hands_box .seconds i{
+        width: 0.6vw;
+        height: calc(50% + 5%);
+    }
+    #DeleteBtn,
+    #addBtn{
+        padding: 0.6rem 1.5rem;
+        font-size: 0.9rem;
+    }
+}
